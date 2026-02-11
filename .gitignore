@@ -1,0 +1,13 @@
+node_modules
+.env
+.fexter
+.dexter
+.DS_Store
+coverage
+bun.lockb
+dist
+
+
+# Added by cargo
+
+/target
