@@ -12,16 +12,23 @@ Fexter is a Bloomberg-style stock analysis CLI for US equities and ETFs.
 - SQLite-backed watchlists and response caching
 - Human-readable tables with `--json` output for automation
 
-## Setup
+## Install
 
-1. Install Rust (stable).
-2. Create `.env` from example:
+1. Install Rust (stable): <https://rustup.rs/>
+2. Clone the repository:
+
+```bash
+git clone https://github.com/Satchit4/Fexter.git
+cd Fexter
+```
+
+3. Create `.env` from example:
 
 ```bash
 cp .env.example .env
 ```
 
-3. Fill required keys in `.env`.
+4. Fill required keys in `.env`.
 For market data, set one of:
 - `FINANCIAL_DATASETS_API_KEY`
 - `MASSIVE_API_KEY` (or `POLYGON_API_KEY`)
@@ -31,40 +38,47 @@ Base URL guidance:
 - Massive: `https://api.massive.com` (or `https://api.polygon.io`)
 - Alpha Vantage: `https://www.alphavantage.co`
 - Do not paste a full endpoint URL with query parameters into base URL fields.
-4. Build:
+
+5. Build:
 
 ```bash
 cargo build
+```
+
+6. Optional: install globally as `fexter`:
+
+```bash
+cargo install --path .
 ```
 
 ## Usage
 
 ```bash
 # Quote
-cargo run -- quote AAPL --range 1mo --interval 1d
+fexter -- quote AAPL --range 1mo --interval 1d
 
 # Analyze
-cargo run -- analyze AAPL --with-llm
+fexter -- analyze AAPL --with-llm
 
 # Compare
-cargo run -- compare MSFT NVDA
+fexter -- compare MSFT NVDA
 
 # Scan
-cargo run -- scan --universe top500 --limit 25 --min-score 70
+fexter -- scan --universe top500 --limit 25 --min-score 70
 
 # Backtest single ticker
-cargo run -- backtest --ticker SPY --from 2022-01-01 --to 2025-01-01 --sweep "fast=10,20,30 slow=50,100,200"
+fexter -- backtest --ticker SPY --from 2022-01-01 --to 2025-01-01 --sweep "fast=10,20,30 slow=50,100,200"
 
 # Backtest universe
-cargo run -- backtest --universe top500
+fexter -- backtest --universe top500
 
 # Watchlists
-cargo run -- watchlist create core
-cargo run -- watchlist add core AAPL
-cargo run -- watchlist list
+fexter -- watchlist create core
+fexter -- watchlist add core AAPL
+fexter -- watchlist list
 
 # Report
-cargo run -- report AAPL --with-llm --format md
+fexter -- report AAPL --with-llm --format md
 ```
 
 ## Output Modes
